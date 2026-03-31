@@ -1,0 +1,33 @@
+# --- SITIO 1: LSV ---
+sing-language.duckdns.org {
+    handle_path /api* {
+        reverse_proxy lsv-api:3000
+    }
+    reverse_proxy lsv-frontend:80
+
+    encode zstd gzip
+    header {
+        Permissions-Policy interest-cohort=()
+        Strict-Transport-Security max-age=31536000;
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer-when-downgrade
+    }
+}
+
+# --- SITIO 2: Prueba de Concepto ---
+proof-of-concept-of-lanksmarks.duckdns.org {
+    handle_path /api* {
+        reverse_proxy proof-of-concept-of-lanksmarks-api:3001
+    }
+    reverse_proxy proof-of-concept-of-lanksmarks-frontend:80
+
+    encode zstd gzip
+    header {
+        Permissions-Policy interest-cohort=()
+        Strict-Transport-Security max-age=31536000;
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer-when-downgrade
+    }
+}
